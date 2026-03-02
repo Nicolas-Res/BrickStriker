@@ -10,9 +10,10 @@ class BallSystem {
         
         this.ballsLaunchedThisRound++;
         
-        const ball = this.scene.add.circle(launcherX, launcherY, BALL_RADIUS, BALL_COLOR);
-        this.scene.physics.add.existing(ball);
-        ball.body.setCircle(BALL_RADIUS);
+        const ball = this.scene.add.sprite(launcherX, launcherY, 'ball');
+        ball.setScale(0.8);
+        this.scene.physics.add.existing(ball, false);
+        ball.body.setCircle(16, 0, 0);
         
         const speed = LAUNCHER_SPEED;
         const angleRad = launchAngle * Math.PI / 180;

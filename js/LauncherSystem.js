@@ -11,7 +11,7 @@ class LauncherSystem {
         const gridWidth = GRID_COLS * CELL_SIZE;
         
         this.launcherX = gridOffsetX + gridWidth / 2;
-        this.launcherY = gridOffsetY + GRID_ROWS * CELL_SIZE - LAUNCHER_RADIUS;
+        this.launcherY = gridOffsetY + GRID_ROWS * CELL_SIZE - 8;
         this.launchAngle = -90;
         
         this.createLauncher();
@@ -19,8 +19,8 @@ class LauncherSystem {
     }
     
     createLauncher() {
-        this.launcherBase = this.scene.add.circle(this.launcherX, this.launcherY, LAUNCHER_RADIUS, 0x0a0a1a);
-        this.launcherBase.setStrokeStyle(3, HANDLE_COLOR);
+        this.launcherBase = this.scene.add.sprite(this.launcherX, this.launcherY, 'ball');
+        this.launcherBase.setScale(0.8);
         
         this.angleLine = this.scene.add.graphics();
         this.updateAngleLine();

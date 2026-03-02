@@ -3,6 +3,10 @@ class MainScene extends Phaser.Scene {
         super({ key: 'MainScene' });
     }
 
+    preload() {
+        this.load.image('ball', 'assets/kenney_puzzle-pack/png/ballGrey.png');
+    }
+
     create() {
         const gridWidth = GRID_COLS * CELL_SIZE;
         const gridHeight = GRID_ROWS * CELL_SIZE;
