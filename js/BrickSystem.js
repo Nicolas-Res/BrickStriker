@@ -75,6 +75,16 @@ class BrickSystem {
         return this.bricks;
     }
     
+    checkBricksAtLastRow() {
+        const lastRow = GRID_ROWS - 1;
+        for (let brick of this.bricks) {
+            if (brick.getData('row') >= lastRow) {
+                return true;
+            }
+        }
+        return false;
+    }
+    
     removeBrick(brick) {
         const index = this.bricks.indexOf(brick);
         if (index > -1) {

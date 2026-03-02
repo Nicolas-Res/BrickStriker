@@ -4,10 +4,11 @@ class MainScene extends Phaser.Scene {
     }
 
     create() {
-        this.gridOffsetX = GRID_PADDING;
-        this.gridOffsetY = GRID_PADDING;
         const gridWidth = GRID_COLS * CELL_SIZE;
         const gridHeight = GRID_ROWS * CELL_SIZE;
+        
+        this.gridOffsetX = (this.scale.width - gridWidth) / 2;
+        this.gridOffsetY = (this.scale.height - gridHeight) / 2 - 30;
         
         this.wallSystem = new WallSystem(this);
         this.wallSystem.create(this.gridOffsetX, this.gridOffsetY, gridWidth, gridHeight);
@@ -20,32 +21,12 @@ class MainScene extends Phaser.Scene {
         
         this.ballSystem = new BallSystem(this);
         
-        this.createUI();
-        
         this.input.on('pointermove', this.onPointerMove, this);
         this.input.on('pointerdown', this.onPointerDown, this);
         this.input.on('pointerup', this.onPointerUp, this);
         
         this.roundTimer = null;
         this.roundEndTimer = null;
-    }
-
-    createUI() {
-        const gridWidth = GRID_COLS * CELL_SIZE;
-        
-        this.ballCountText = this.add.text(
-            this.gridOffsetX + gridWidth / 2,
-            this.gridOffsetY + GRID_ROWS * CELL_SIZE + 100,
-            'x' + BALL_COUNT,
-            {
-                fontSize: UI_FONT_SIZE,
-                fontFamily: 'Arial',
-                color: UI_FONT_COLOR,
-                fontStyle: 'bold'
-            }
-        ).setOrigin(0.5);
-        
-        this.ballCountText.setDepth(100);
     }
 
     onPointerDown(pointer) {
@@ -100,6 +81,12 @@ class MainScene extends Phaser.Scene {
         if (launched >= 10 && active === 0) {
             this.launcherSystem.endRound();
             this.brickSystem.moveBricksDown();
+            
+            if (this.brickSystem.checkBricksAtLastRow()) {
+                this.scene.start('GameOverScene', { gameType: 'gameover' });
+                return;
+            }
+            
             if (this.roundEndTimer) {
                 this.roundEndTimer.remove();
                 this.roundEndTimer = null;
@@ -111,21 +98,3 @@ class MainScene extends Phaser.Scene {
         }
     }
 }
-
-const config = {
-    type: Phaser.AUTO,
-    width: GRID_COLS * CELL_SIZE + GRID_PADDING * 2,
-    height: GRID_ROWS * CELL_SIZE + GRID_PADDING * 2 + 120,
-    parent: 'game-container',
-    backgroundColor: '#16213e',
-    physics: {
-        default: 'arcade',
-        arcade: {
-            gravity: { y: 0 },
-            debug: false
-        }
-    },
-    scene: MainScene
-};
-
-const game = new Phaser.Game(config);

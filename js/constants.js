@@ -33,3 +33,11 @@ const LAUNCH_ANGLE_MAX = -10;
 
 const UI_FONT_SIZE = '28px';
 const UI_FONT_COLOR = '#00d9ff';
+
+const OVERLAY_COLOR = 0x000000;
+const OVERLAY_ALPHA = 0.85;
+const TITLE_FONT_SIZE = '64px';
+const BUTTON_WIDTH = 200;
+const BUTTON_HEIGHT = 60;
+const BUTTON_COLOR = 0x00d9ff;
+const BUTTON_TEXT_COLOR = '#000000';

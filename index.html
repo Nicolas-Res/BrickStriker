@@ -33,6 +33,24 @@
     <script src="js/BrickSystem.js"></script>
     <script src="js/LauncherSystem.js"></script>
     <script src="js/BallSystem.js"></script>
+    <script src="js/GameOverScene.js"></script>
     <script src="js/MainScene.js"></script>
-</body>
-</html>
+    <script>
+        const config = {
+            type: Phaser.AUTO,
+            width: 800,
+            height: 900,
+            parent: 'game-container',
+            backgroundColor: '#1a1a2e',
+            physics: {
+                default: 'arcade',
+                arcade: {
+                    gravity: { y: 0 },
+                    debug: false
+                }
+            },
+            scene: [GameOverScene, MainScene]
+        };
+        
+        const game = new Phaser.Game(config);
+    </script>
