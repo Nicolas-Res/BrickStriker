@@ -13,7 +13,7 @@ class BallSystem {
         const ball = this.scene.add.sprite(launcherX, launcherY, 'ball');
         ball.setScale(0.8);
         this.scene.physics.add.existing(ball, false);
-        ball.body.setCircle(16, 0, 0);
+        ball.body.setCircle(8.8, 0, 0);
         
         const speed = LAUNCHER_SPEED;
         const angleRad = launchAngle * Math.PI / 180;
@@ -112,8 +112,19 @@ class BallSystem {
                 brick.setData('health', newHealth);
                 
                 if (newHealth > 0) {
-                    const colorIndex = (newHealth - 1) % BRICK_COLORS.length;
-                    brick.fillColor = BRICK_COLORS[colorIndex];
+                    let textureKey;
+                    if (newHealth <= 10) {
+                        textureKey = 'brick_blue';
+                    } else if (newHealth <= 20) {
+                        textureKey = 'brick_green';
+                    } else if (newHealth <= 30) {
+                        textureKey = 'brick_yellow';
+                    } else if (newHealth <= 40) {
+                        textureKey = 'brick_red';
+                    } else {
+                        textureKey = 'brick_purple';
+                    }
+                    brick.setTexture(textureKey);
                     
                     const text = brick.getData('text');
                     if (text) {

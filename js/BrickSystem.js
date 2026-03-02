@@ -14,11 +14,17 @@ class BrickSystem {
     }
     
     spawnBrickRow(rowOffset) {
+        const positions = [];
         for (let col = 0; col < GRID_COLS; col++) {
-            if (Math.random() < BRICK_SPAWN_RATE) {
-                const health = Phaser.Math.Between(BRICK_MIN_HEALTH, BRICK_MAX_HEALTH);
-                this.createBrick(col, rowOffset, health);
-            }
+            positions.push(col);
+        }
+        Phaser.Utils.Array.Shuffle(positions);
+        
+        const maxBricks = Phaser.Math.Between(0, 4);
+        for (let i = 0; i < maxBricks; i++) {
+            const col = positions[i];
+            const health = Phaser.Math.Between(BRICK_MIN_HEALTH, BRICK_MAX_HEALTH);
+            this.createBrick(col, rowOffset, health);
         }
     }
     
@@ -26,11 +32,21 @@ class BrickSystem {
         const x = this.gridOffsetX + col * CELL_SIZE + CELL_SIZE / 2;
         const y = this.gridOffsetY + row * CELL_SIZE + CELL_SIZE / 2;
         
-        const colorIndex = (health - 1) % BRICK_COLORS.length;
-        const color = BRICK_COLORS[colorIndex];
+        let textureKey;
+        if (health <= 10) {
+            textureKey = 'brick_blue';
+        } else if (health <= 20) {
+            textureKey = 'brick_green';
+        } else if (health <= 30) {
+            textureKey = 'brick_yellow';
+        } else if (health <= 40) {
+            textureKey = 'brick_red';
+        } else {
+            textureKey = 'brick_purple';
+        }
         
-        const bg = this.scene.add.rectangle(x, y, CELL_SIZE - 6, CELL_SIZE - 6, color);
-        bg.setStrokeStyle(2, 0xffffff);
+        const brick = this.scene.add.sprite(x, y, textureKey);
+        brick.setScale(CELL_SIZE / brick.width);
         
         const text = this.scene.add.text(x, y, health.toString(), {
             fontSize: '24px',
@@ -39,17 +55,17 @@ class BrickSystem {
             fontStyle: 'bold'
         }).setOrigin(0.5);
         
-        this.scene.physics.add.existing(bg);
-        bg.body.setImmovable(true);
-        bg.body.setAllowGravity(false);
+        this.scene.physics.add.existing(brick);
+        brick.body.setImmovable(true);
+        brick.body.setAllowGravity(false);
         
-        bg.setData('health', health);
-        bg.setData('col', col);
-        bg.setData('row', row);
-        bg.setData('text', text);
+        brick.setData('health', health);
+        brick.setData('col', col);
+        brick.setData('row', row);
+        brick.setData('text', text);
         
-        this.bricks.push(bg);
-        return bg;
+        this.bricks.push(brick);
+        return brick;
     }
     
     moveBricksDown() {

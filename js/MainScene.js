@@ -5,6 +5,11 @@ class MainScene extends Phaser.Scene {
 
     preload() {
         this.load.image('ball', 'assets/kenney_puzzle-pack/png/ballGrey.png');
+        this.load.image('brick_blue', 'assets/kenney_puzzle-pack/png/element_blue_square.png');
+        this.load.image('brick_green', 'assets/kenney_puzzle-pack/png/element_green_square.png');
+        this.load.image('brick_yellow', 'assets/kenney_puzzle-pack/png/element_yellow_square.png');
+        this.load.image('brick_red', 'assets/kenney_puzzle-pack/png/element_red_square.png');
+        this.load.image('brick_purple', 'assets/kenney_puzzle-pack/png/element_purple_square.png');
     }
 
     create() {
@@ -17,11 +22,17 @@ class MainScene extends Phaser.Scene {
         this.wallSystem = new WallSystem(this);
         this.wallSystem.create(this.gridOffsetX, this.gridOffsetY, gridWidth, gridHeight);
         
-        this.launcherSystem = new LauncherSystem(this);
-        this.launcherSystem.create(this.gridOffsetX, this.gridOffsetY);
-        
         this.brickSystem = new BrickSystem(this);
         this.brickSystem.create(this.gridOffsetX, this.gridOffsetY);
+        
+        this.launcherSystem = new LauncherSystem(this);
+        this.launcherSystem.create(
+            this.gridOffsetX, 
+            this.gridOffsetY,
+            this.wallSystem.getWalls(),
+            this.wallSystem.getBottomWall(),
+            this.brickSystem.getBricks()
+        );
         
         this.ballSystem = new BallSystem(this);
         

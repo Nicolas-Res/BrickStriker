@@ -17,8 +17,8 @@ const BALL_LAUNCH_DELAY = 50;
 
 const BRICK_COLORS = [0xff6b6b, 0xfeca57, 0x48dbfb, 0xff9ff3, 0x54a0ff, 0x5f27cd];
 const BRICK_SPAWN_RATE = 0.7;
-const BRICK_MIN_HEALTH = 1;
-const BRICK_MAX_HEALTH = 9;
+const BRICK_MIN_HEALTH = 5;
+const BRICK_MAX_HEALTH = 50;
 const INITIAL_BRICK_ROWS = 3;
 
 const SLIDER_WIDTH = CELL_SIZE * 6;
