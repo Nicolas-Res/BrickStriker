@@ -19,6 +19,9 @@ class MainScene extends Phaser.Scene {
         this.gridOffsetX = (this.scale.width - gridWidth) / 2;
         this.gridOffsetY = (this.scale.height - gridHeight) / 2 - 30;
         
+        const scoreTextX = this.scale.width / 2;
+        const scoreTextY = this.gridOffsetY / 2;
+        
         this.wallSystem = new WallSystem(this);
         this.wallSystem.create(this.gridOffsetX, this.gridOffsetY, gridWidth, gridHeight);
         
@@ -35,6 +38,14 @@ class MainScene extends Phaser.Scene {
         );
         
         this.ballSystem = new BallSystem(this);
+        
+        this.scoreText = this.add.text(scoreTextX, scoreTextY, '得分: 0', {
+            fontSize: '24px',
+            fontFamily: 'Arial',
+            color: '#ffcc00',
+            fontStyle: 'bold'
+        });
+        this.scoreText.setOrigin(0.5);
         
         this.input.on('pointermove', this.onPointerMove, this);
         this.input.on('pointerdown', this.onPointerDown, this);
@@ -98,7 +109,8 @@ class MainScene extends Phaser.Scene {
             this.brickSystem.moveBricksDown();
             
             if (this.brickSystem.checkBricksAtLastRow()) {
-                this.scene.start('GameOverScene', { gameType: 'gameover' });
+                const finalScore = this.ballSystem.getScore();
+                this.scene.start('GameOverScene', { gameType: 'gameover', score: finalScore });
                 return;
             }
             

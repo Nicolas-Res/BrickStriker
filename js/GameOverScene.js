@@ -5,6 +5,7 @@ class GameOverScene extends Phaser.Scene {
     
     create(data) {
         this.gameType = data.gameType || 'start';
+        this.score = data.score || 0;
         
         const width = this.scale.width;
         const height = this.scale.height;
@@ -13,13 +14,15 @@ class GameOverScene extends Phaser.Scene {
         
         let titleText;
         let buttonText;
+        let scoreText = '';
         
         if (this.gameType === 'start') {
             titleText = '砖块打击';
             buttonText = '开始游戏';
         } else if (this.gameType === 'gameover') {
-            titleText = '游戏失败';
+            titleText = '游戏结束';
             buttonText = '再试一次';
+            scoreText = '得分: ' + (this.score || 0);
         }
         
         const title = this.add.text(width / 2, height / 2 - 80, titleText, {
@@ -28,6 +31,15 @@ class GameOverScene extends Phaser.Scene {
             color: '#ffffff',
             fontStyle: 'bold'
         }).setOrigin(0.5);
+        
+        if (scoreText) {
+            this.add.text(width / 2, height / 2 - 20, scoreText, {
+                fontSize: '32px',
+                fontFamily: 'Arial',
+                color: '#ffcc00',
+                fontStyle: 'bold'
+            }).setOrigin(0.5);
+        }
         
         const buttonBg = this.add.rectangle(width / 2, height / 2 + 50, BUTTON_WIDTH, BUTTON_HEIGHT, BUTTON_COLOR)
             .setInteractive({ useHandCursor: true });

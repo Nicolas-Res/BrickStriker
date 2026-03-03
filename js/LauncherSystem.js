@@ -200,6 +200,8 @@ class LauncherSystem {
             let secondEndX = secondStartX;
             let secondEndY = secondStartY;
             let hitWall2 = null;
+            let hitBrick2 = false;
+            let hitBrickSide2 = null;
             
             for (let d = 0; d < 800; d += 2) {
                 const checkX = secondStartX + bounceDirX * d;
@@ -226,6 +228,15 @@ class LauncherSystem {
                         if (checkX >= bb.left && checkX <= bb.right &&
                             checkY >= bb.top && checkY <= bb.bottom) {
                             hit = true;
+                            hitBrick2 = true;
+                            
+                            const prevX = secondStartX + bounceDirX * (d - 2);
+                            const prevY = secondStartY + bounceDirY * (d - 2);
+                            if (prevX < bb.left || prevX > bb.right) {
+                                hitBrickSide2 = 'vertical';
+                            } else {
+                                hitBrickSide2 = 'horizontal';
+                            }
                             break;
                         }
                     }
@@ -249,6 +260,20 @@ class LauncherSystem {
                 const isVerticalWall2 = bounds2.width < bounds2.height;
                 
                 if (isVerticalWall2) {
+                    if (bounceDirX > 0) {
+                        secondGhostX = secondEndX - 8;
+                    } else {
+                        secondGhostX = secondEndX + 8;
+                    }
+                } else {
+                    if (bounceDirY > 0) {
+                        secondGhostY = secondEndY - 8;
+                    } else {
+                        secondGhostY = secondEndY + 8;
+                    }
+                }
+            } else if (hitBrick2) {
+                if (hitBrickSide2 === 'vertical') {
                     if (bounceDirX > 0) {
                         secondGhostX = secondEndX - 8;
                     } else {
@@ -326,14 +351,7 @@ class LauncherSystem {
     
     onPointerMove(pointer) {
         if (this.isDragging) {
-            const dist = Phaser.Math.Distance.Between(
-                pointer.x, pointer.y,
-                this.sliderHandle.x, this.sliderHandle.y
-            );
-            
-            if (dist < 20) {
-                this.handleDrag(pointer.x);
-            }
+            this.handleDrag(pointer.x);
         }
     }
     

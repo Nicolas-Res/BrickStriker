@@ -111,5 +111,6 @@ class BrickSystem {
             text.destroy();
         }
         brick.destroy();
+        return true;
     }
 }

@@ -3,6 +3,25 @@ class BallSystem {
         this.scene = scene;
         this.activeBalls = [];
         this.ballsLaunchedThisRound = 0;
+        this.score = 0;
+    }
+    
+    addScore(points) {
+        this.score += points;
+        if (this.scene.scoreText) {
+            this.scene.scoreText.setText('得分: ' + this.score);
+        }
+    }
+    
+    getScore() {
+        return this.score;
+    }
+    
+    resetScore() {
+        this.score = 0;
+        if (this.scene.scoreText) {
+            this.scene.scoreText.setText('得分: ' + this.score);
+        }
     }
     
     launchBall(launcherX, launcherY, launchAngle, walls, bottomWall, bricks) {
@@ -133,7 +152,9 @@ class BallSystem {
                 } else {
                     this.scene.time.delayedCall(50, () => {
                         const brickSystem = this.scene.brickSystem;
-                        brickSystem.removeBrick(brick);
+                        if (brickSystem.removeBrick(brick)) {
+                            this.addScore(1);
+                        }
                     });
                 }
             }
