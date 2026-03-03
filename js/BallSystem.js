@@ -4,6 +4,8 @@ class BallSystem {
         this.activeBalls = [];
         this.ballsLaunchedThisRound = 0;
         this.score = 0;
+        this.firstBallX = null;
+        this.firstBallY = null;
     }
     
     addScore(points) {
@@ -46,6 +48,7 @@ class BallSystem {
         ball.body.setDrag(0, 0);
         
         ball.lastBounceTime = 0;
+        ball.isFirstBall = (this.ballsLaunchedThisRound === 1);
         
         this.activeBalls.push(ball);
         
@@ -81,7 +84,33 @@ class BallSystem {
         });
         
         this.scene.physics.add.collider(ball, bottomWall, (ball) => {
-            this.removeBall(ball);
+            if (ball.isFirstBall) {
+                this.firstBallX = ball.x;
+                this.firstBallY = ball.y;
+                ball.isFirstBall = false;
+                if (this.scene.launcherSystem) {
+                    this.scene.launcherSystem.setLauncherPosition(this.firstBallX, this.firstBallY);
+                    this.scene.launcherSystem.showLauncherBase();
+                }
+            }
+            
+            if (this.firstBallX !== null && this.firstBallY !== null) {
+                ball.body.enable = false;
+                this.scene.tweens.add({
+                    targets: ball,
+                    x: this.firstBallX,
+                    y: this.firstBallY,
+                    alpha: 0,
+                    scale: 0.3,
+                    duration: 300,
+                    ease: 'Power2',
+                    onComplete: () => {
+                        this.removeBall(ball);
+                    }
+                });
+            } else {
+                this.removeBall(ball);
+            }
         });
         
         this.scene.physics.add.collider(ball, bricks, (ball, brick) => {
@@ -180,6 +209,14 @@ class BallSystem {
     startRound() {
         this.ballsLaunchedThisRound = 0;
         this.activeBalls = [];
+    }
+    
+    getLauncherX() {
+        return this.firstBallX;
+    }
+    
+    getLauncherY() {
+        return this.firstBallY;
     }
     
     getBallsLaunched() {

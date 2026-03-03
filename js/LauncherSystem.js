@@ -356,6 +356,7 @@ class LauncherSystem {
     }
     
     startRound() {
+        this.launcherBase.visible = false;
         this.sliderHandle.visible = false;
         this.sliderTrack.visible = false;
         this.angleLine.clear();
@@ -363,11 +364,28 @@ class LauncherSystem {
         this.ghostBall2.setVisible(false);
     }
     
+    setLauncherPosition(x, y) {
+        this.launcherX = x;
+        this.launcherY = y;
+        this.launcherBase.x = x;
+    }
+    
+    hideLauncherBase() {
+        this.launcherBase.visible = false;
+    }
+    
+    showLauncherBase() {
+        this.launcherBase.visible = true;
+    }
+    
     endRound() {
         this.launchAngle = -90;
+        this.launcherBase.visible = true;
         this.sliderHandle.visible = true;
         this.sliderTrack.visible = true;
-        this.sliderHandle.x = this.launcherX;
+        
+        const middleX = (this.sliderMinX + this.sliderMaxX) / 2;
+        this.sliderHandle.x = middleX;
     }
     
     getLauncherX() {

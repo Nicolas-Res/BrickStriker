@@ -71,8 +71,17 @@ class MainScene extends Phaser.Scene {
         this.ballSystem.startRound();
         this.launcherSystem.startRound();
         
-        const launcherX = this.launcherSystem.getLauncherX();
-        const launcherY = this.launcherSystem.getLauncherY();
+        let launcherX = this.ballSystem.getLauncherX();
+        let launcherY = this.ballSystem.getLauncherY();
+        
+        if (launcherX === null || launcherY === null) {
+            launcherX = this.launcherSystem.getLauncherX();
+            launcherY = this.launcherSystem.getLauncherY();
+        } else {
+            this.launcherSystem.setLauncherPosition(launcherX, launcherY);
+            this.launcherSystem.showLauncherBase();
+        }
+        
         const launchAngle = this.launcherSystem.getLaunchAngle();
         const walls = this.wallSystem.getWalls();
         const bottomWall = this.wallSystem.getBottomWall();
@@ -84,6 +93,10 @@ class MainScene extends Phaser.Scene {
             this.time.delayedCall(i * BALL_LAUNCH_DELAY, () => {
                 const angle = this.launcherSystem.getLaunchAngle();
                 this.ballSystem.launchBall(launcherX, launcherY, angle, walls, bottomWall, bricks);
+                
+                if (i === ballsPerRound - 1) {
+                    this.launcherSystem.hideLauncherBase();
+                }
             });
         }
         
@@ -100,7 +113,7 @@ class MainScene extends Phaser.Scene {
         const launched = this.ballSystem.getBallsLaunchedThisRound();
         const active = this.ballSystem.getActiveBallCount();
         
-        if (launched >= 10 && active === 0) {
+        if (launched >= BALL_COUNT && active === 0) {
             this.launcherSystem.endRound();
             this.brickSystem.moveBricksDown();
             
