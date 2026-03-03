@@ -78,18 +78,14 @@ class MainScene extends Phaser.Scene {
         const bottomWall = this.wallSystem.getBottomWall();
         const bricks = this.brickSystem.getBricks();
         
-        const ballsPerRound = 10;
+        const ballsPerRound = 20;
         
-        this.ballSystem.launchBall(launcherX, launcherY, launchAngle, walls, bottomWall, bricks);
-        
-        this.roundTimer = this.time.addEvent({
-            delay: 50,
-            callback: () => {
+        for (let i = 0; i < ballsPerRound; i++) {
+            this.time.delayedCall(i * BALL_LAUNCH_DELAY, () => {
                 const angle = this.launcherSystem.getLaunchAngle();
                 this.ballSystem.launchBall(launcherX, launcherY, angle, walls, bottomWall, bricks);
-            },
-            repeat: ballsPerRound - 2
-        });
+            });
+        }
         
         this.roundEndTimer = this.time.addEvent({
             delay: 500,
