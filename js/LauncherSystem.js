@@ -201,7 +201,7 @@ class LauncherSystem {
             let secondEndY = secondStartY;
             let hitWall2 = null;
             
-            for (let d = 0; d < 500; d += 2) {
+            for (let d = 0; d < 800; d += 2) {
                 const checkX = secondStartX + bounceDirX * d;
                 const checkY = secondStartY + bounceDirY * d;
                 
