@@ -6,6 +6,7 @@ class BallSystem {
         this.score = 0;
         this.firstBallX = null;
         this.firstBallY = null;
+        this.hasBallTouchedBottom = false;
     }
     
     addScore(points) {
@@ -48,7 +49,6 @@ class BallSystem {
         ball.body.setDrag(0, 0);
         
         ball.lastBounceTime = 0;
-        ball.isFirstBall = (this.ballsLaunchedThisRound === 1);
         
         this.activeBalls.push(ball);
         
@@ -84,10 +84,10 @@ class BallSystem {
         });
         
         this.scene.physics.add.collider(ball, bottomWall, (ball) => {
-            if (ball.isFirstBall) {
+            if (!this.hasBallTouchedBottom) {
+                this.hasBallTouchedBottom = true;
                 this.firstBallX = ball.x;
                 this.firstBallY = ball.y;
-                ball.isFirstBall = false;
                 if (this.scene.launcherSystem) {
                     this.scene.launcherSystem.setLauncherPosition(this.firstBallX, this.firstBallY);
                     this.scene.launcherSystem.showLauncherBase();
@@ -217,6 +217,9 @@ class BallSystem {
     startRound() {
         this.ballsLaunchedThisRound = 0;
         this.activeBalls = [];
+        this.firstBallX = null;
+        this.firstBallY = null;
+        this.hasBallTouchedBottom = false;
     }
     
     getLauncherX() {
