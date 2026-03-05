@@ -118,6 +118,12 @@ class BallSystem {
             if (currentTime - ball.lastBounceTime < 50) return;
             ball.lastBounceTime = currentTime;
             
+            if (this.scene.particleSystem) {
+                const currentTexture = brick.texture.key;
+                const brickScale = brick.scale;
+                this.scene.particleSystem.createBrickHitEffect(brick.x, brick.y, currentTexture, brickScale);
+            }
+            
             const ballBounds = ball.getBounds();
             let brickBounds;
             
@@ -177,6 +183,8 @@ class BallSystem {
                     const text = brick.getData('text');
                     if (text) {
                         text.setText(newHealth.toString());
+                        const textColors = this.scene.brickSystem.textColors;
+                        text.setColor(textColors[textureKey] || '#000000');
                     }
                 } else {
                     this.scene.time.delayedCall(50, () => {

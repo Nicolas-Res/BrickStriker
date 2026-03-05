@@ -10,6 +10,7 @@ class MainScene extends Phaser.Scene {
         this.load.image('brick_yellow', 'assets/kenney_puzzle-pack/png/element_yellow_square.png');
         this.load.image('brick_red', 'assets/kenney_puzzle-pack/png/element_red_square.png');
         this.load.image('brick_purple', 'assets/kenney_puzzle-pack/png/element_purple_square.png');
+        this.load.image('particle_burst', 'assets/kenney_puzzle-pack/png/selectorC.png');
     }
 
     create() {
@@ -38,6 +39,8 @@ class MainScene extends Phaser.Scene {
         );
         
         this.ballSystem = new BallSystem(this);
+        
+        this.particleSystem = new ParticleSystem(this);
         
         this.scoreText = this.add.text(scoreTextX, scoreTextY, '得分: 0', {
             fontSize: '24px',

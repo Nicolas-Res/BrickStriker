@@ -2,6 +2,13 @@ class BrickSystem {
     constructor(scene) {
         this.scene = scene;
         this.bricks = [];
+        this.textColors = {
+            'brick_red': '#6b1010',
+            'brick_purple': '#4a2d5c',
+            'brick_blue': '#2a5a8c',
+            'brick_green': '#3a5c10',
+            'brick_yellow': '#785c00'
+        };
     }
     
     create(gridOffsetX, gridOffsetY) {
@@ -47,13 +54,16 @@ class BrickSystem {
         
         const brick = this.scene.add.sprite(x, y, textureKey);
         brick.setScale(CELL_SIZE / brick.width);
+        brick.setDepth(10);
+        
+        const textColor = this.textColors[textureKey] || '#000000';
         
         const text = this.scene.add.text(x, y, health.toString(), {
             fontSize: '24px',
             fontFamily: 'Arial',
-            color: '#ffffff',
+            color: textColor,
             fontStyle: 'bold'
-        }).setOrigin(0.5);
+        }).setOrigin(0.5).setDepth(20);
         
         this.scene.physics.add.existing(brick);
         brick.body.setImmovable(true);
