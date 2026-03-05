@@ -115,8 +115,9 @@ class BallSystem {
         
         this.scene.physics.add.collider(ball, bricks, (ball, brick) => {
             const currentTime = this.scene.time.now;
-            if (currentTime - ball.lastBounceTime < 50) return;
-            ball.lastBounceTime = currentTime;
+            const lastHitTime = brick.getData('lastHitTime') || 0;
+            if (currentTime - lastHitTime < 50) return;
+            brick.setData('lastHitTime', currentTime);
             
             if (this.scene.particleSystem) {
                 const currentTexture = brick.texture.key;

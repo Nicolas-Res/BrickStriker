@@ -73,6 +73,7 @@ class BrickSystem {
         brick.setData('col', col);
         brick.setData('row', row);
         brick.setData('text', text);
+        brick.setData('lastHitTime', 0);
         
         this.bricks.push(brick);
         return brick;
