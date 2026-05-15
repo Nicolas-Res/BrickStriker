@@ -28,30 +28,4 @@
 <body>
     <div id="game-container"></div>
     <script src="https://cdn.jsdelivr.net/npm/phaser@3.90.0/dist/phaser.min.js"></script>
-    <script src="js/constants.js"></script>
-    <script src="js/WallSystem.js"></script>
-    <script src="js/BrickSystem.js"></script>
-    <script src="js/LauncherSystem.js"></script>
-    <script src="js/ParticleSystem.js"></script>
-    <script src="js/BallSystem.js"></script>
-    <script src="js/GameOverScene.js"></script>
-    <script src="js/MainScene.js"></script>
-    <script>
-        const config = {
-            type: Phaser.AUTO,
-            width: 800,
-            height: 900,
-            parent: 'game-container',
-            backgroundColor: '#1a1a2e',
-            physics: {
-                default: 'arcade',
-                arcade: {
-                    gravity: { y: 0 },
-                    debug: false
-                }
-            },
-            scene: [GameOverScene, MainScene]
-        };
-        
-        const game = new Phaser.Game(config);
-    </script>
+    <script type="module" src="js/main.js"></script>
